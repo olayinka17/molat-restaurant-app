@@ -1,0 +1,62 @@
+extends base
+mixin navItem(link, text, icon, active)
+    li(class=`${active ? 'side-nav--active' : ''}`)
+        a(href=`${link}`) 
+            img(src=`img/icons/${icon}`, alt="", width="20" height="20")
+            |    #{text}
+
+block content 
+    main.main 
+        .user-view 
+            nav.user-view__menu 
+                ul.side-nav 
+                    +navItem('#', 'Settings', 'settings.svg', true)
+                    +navItem('#', 'My Order', 'order.svg')
+                    +navItem('#', 'Billing', 'credit-card.svg')
+                    //-   li(class=`${active ? 'side-nav--active' : ''}`)
+                    //-     a(href=`#`)
+                    //-         img(src=`/img/icons/${icon}`, alt="")
+                    //-         span= text
+
+                - if (user.role == 'admin')
+                    .admin-nav 
+                        h5.admin-nav__heading Admin 
+                        ul.side-nav
+                            +navItem('#', 'Manage menus', 'settings.svg')
+                            +navItem('#', 'Mangae Users', 'order.svg')
+                            +navItem('#', 'Manage orders', 'credit-card.svg')       
+            .user-view__content 
+                .user-view__form-container 
+                    h2.heading-secondary.ma-bt-md Your account settings 
+                    form.form.form-user-data 
+                        .form__group 
+                            label.form__label(for='name') FirstName 
+                            input.form__input(type='text', id="first-name", value=user.firstName, required, name='first-name')
+                        .form__group 
+                            label.form__label(for='name') LastName 
+                            input.form__input(type='text', id="last-name", value=user.lastName, required, name="last-name")
+                        .form__group.ma-bt-md
+                            label.form__label(for='email') Email
+                            input.form__input(type='email', id="email", value=user.email, required, name="email")
+                        .form__group.form__photo-upload 
+                            img.form__user-photo(src=`/img/users/${user.photo}`, alt="User photo")
+                            input.form__upload(type='file', accept='image/*', id='photo', name='photo')
+                            label.form__upload-label(for='photo') Choose new photo
+                        .form__group.right 
+                            button.btn.btn--small.btn--orange Save settings 
+                .line &nbsp;
+                .user-view__form-container 
+                    h2.heading-secondary.ma-bt-md Password change 
+                    form.form.form-user-password 
+                        .form__group 
+                            label.form__label(for='current-password') Current password 
+                            input#current-password.form__input(type="password", placeholder='••••••••', required, minLength='8')
+                        .form__group 
+                            label.form__label(for='new-password') New password 
+                            input#new-password.form__input(type="password", placeholder='••••••••', required, minLength='8')
+                        .form__group.ma-bt-lg 
+                            label.form__label(for='confirmed-password') Confirm password 
+                            input#confirmed-password.form__input(type="password", placeholder='••••••••', required, minLength='8')
+                        .form__group.right 
+                            button.btn.btn--small.btn--orange Save password
+

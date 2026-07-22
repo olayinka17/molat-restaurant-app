@@ -1,0 +1,9 @@
+node_modules
+.env
+.cache
+.parcel-cache
+.vscode
+app.js.map
+bundle.js
+bundle.js.map
+dist

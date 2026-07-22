@@ -1,0 +1,35 @@
+extends base
+
+
+block append head 
+    //- script(src='https://api.mapbox.com/mapbox-gl-js/v3.12.0/mapbox-gl.js')
+    //- link(href='https://api.mapbox.com/mapbox-gl-js/v3.12.0/mapbox-gl.css' rel='stylesheet')
+    script(async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD6A4wplLxOE0ZsWbV829t1lwO7XVCb5o4&loading=async&callback=initMap" defer)
+    //- script(src="/js/mapbox.js") 
+block content 
+
+    main.overview 
+           
+        .card 
+            .card__header 
+                .card__picture                         
+                    .card__picture-overlay &nbsp;
+                    img.card__picture-img(src=`img/${restaurant.images[0]}`, alt=`${restaurant.name}` width="900")
+                h3.heading-tertiary 
+                    span= restaurant.name
+            .section-hero(style=`background-image: url('/img/${restaurant.images[1]}')`)      
+                .card__details 
+                    h4.card__sub-heading= restaurant.slogan                       
+                    p.card__text= restaurant.description
+                    .card__data 
+                        img.card__icon(src="img/icons/location.svg", alt="" width="20" height="20")
+                        span= restaurant.address
+                    .card__data 
+                        img.card__icon(src="img/icons/email.svg", alt="" width="20" height="20") 
+                        
+                        span= restaurant.email
+            .card__footer 
+                p.card__footer-desc= restaurant.menuOverview
+                a.card__footer-btn(href="/menu") Menu
+        .map 
+            #map(data-location=`${JSON.stringify(restaurant.location)}`)

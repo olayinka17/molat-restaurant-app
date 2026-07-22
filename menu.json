@@ -1,0 +1,12 @@
+[
+    {
+        "item_name": "Ayamase (Ofada Sauce)",
+        "price": 500,
+        "category": "Soups & Stews",
+        "description": "A spicy, green pepper sauce traditionally served with Ofada rice. Prepared with bleached palm oil, green bell peppers, onions, and assorted meats, Ayamase delivers deep umami flavor and serious heat, beloved across Yoruba kitchens.",
+        "mealType": [
+            "68325782e7ec6cfc938ab94b",
+            "683252a0c879167f64673342"
+        ]
+    }
+]

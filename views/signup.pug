@@ -1,0 +1,27 @@
+extends base 
+
+block content 
+    section.signup
+        .signup-card
+            h1 Create an Account
+            form.form.form__signup
+                .form-row
+                    .form-group
+                        label(for="firstName") First Name
+                        input(type="text", name="firstName", id="firstName", required)
+                    .form-group
+                        label(for="lastName") Last Name
+                        input(type="text", name="lastName", id="lastName", required)
+                .form-group
+                    label(for="email") Email
+                    input(type="email", name="email", id="email", required)
+                .form-group
+                    label(for="password") Password
+                    input(type="password", name="password", id="password", required)
+                .form-group
+                    label(for="confirmedPassword") Confirm Password
+                    input(type="password", name="confirmPassword", id="confirmedPassword", required)
+                button.signup-btn(type="submit") Sign Up
+            .signup-footer
+                p Already have an account?
+                a(href="/login") Login

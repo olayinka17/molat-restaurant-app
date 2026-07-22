@@ -1,0 +1,23 @@
+extends base
+
+block content 
+    section.mealtype__overview 
+        .mealtype 
+            .mealtype__header 
+                h1.mealtype__heading= mealType.name
+                p.mealtype_text= mealType.description
+            .mealtype__details 
+                each menu in menus
+                    .mealtype__category 
+                        h1.mealtype__category-heading= menu.category
+                        .mealtype__items 
+                            each item in menu.items
+                                .mealtype__el 
+                                    h2.mealtype__el-text= item.item_name
+                                    - if (item.items && item.items.length)
+                                        p.mealtype__items-menu= item.items.map(item => item.item_name).join(" +  ")
+                                    .mealtype__el-body
+                                        p.mealtype__el-desc= item.description
+                                    .mealtype__bottom
+                                            span.mealtype__price  &#8358; #{item.price}
+                                            a.mealtype__el-btn(href="#") Order

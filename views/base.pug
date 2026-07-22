@@ -1,0 +1,27 @@
+doctype html
+html(lang="en")
+    head
+        block head 
+            meta(charset="UTF-8")
+            meta(name="viewport", content="width=device-width, initial-scale=1.0")
+            link(rel="stylesheet", href="/css/style.css")
+            link(rel="shortcut icon", href="/img/favicon.png", type="img/png")
+            link(rel="preconnect", href="https://fonts.googleapis.com")
+            link(rel="preconnect", href="https://fonts.gstatic.com" crossorigin)
+            link(rel="stylesheet", href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap")
+            title molat  | #{title}
+    body 
+        //-HEADER
+    include _header
+
+            //- content
+    block content 
+        h1 this is a placeholder heading
+
+
+            //- FOOTER
+    include _footer
+    //-script(src="/js/googleMap.js") 
+    //-script(axios.get('https://api.example.com/data').then(response => console.log(response)))
+    //- script(src="/js/login.js" type="module")
+    script( src="/js/bundle.js")

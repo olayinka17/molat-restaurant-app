@@ -1,0 +1,25 @@
+extends base
+
+block content 
+    section.menu__overview 
+        .menu 
+            .menu__header 
+                h1.menu__heading Menus 
+                p.menu_text= restaurant.menuOverviewDescription
+                nav.menu__nav 
+                    each mealType in mealTypes
+                        a.menu__btn(href=`/menu/${mealType.slug}`)= mealType.name
+                    //- a.menu__btn(href="#") Lunch 
+            .menu__details 
+                each menu in menus
+                    .menu__category 
+                        h1.menu__category-heading= menu.category
+                        .menu__items
+                            each item in menu.items
+                                .menu__el 
+                                    h3.menu__el-text= item.name
+                                    .menu__el-body
+                                        p.menu__el-desc= item.description
+                                    .menu__bottom
+                                            span.menu__price  &#8358; #{item.price}
+                                            a.menu__el-btn(href="#") Order
